@@ -1,16 +1,16 @@
 <div align="center">
 
-# 🚀 C Programming Lab & Practice Repository
+# 🚀 C-Plus-Plus--Programming-Practical-File
 
-**A structured collection of C language lab practicals, algorithmic exercises, and project-based learning modules.**
+**A complete, beginner-friendly C practical file — 33 programs, each with a line-by-line explanation.**
 
-[![Language](https://img.shields.io/badge/Language-C-00599C.svg?logo=c&logoColor=white)](https://cplusplus.com/reference/clibrary/)
-[![Compiler](https://img.shields.io/badge/Compiler-GCC-009639.svg?logo=gnu&logoColor=white)](https://gcc.gnu.org/)
+[![Language](https://img.shields.io/badge/Language-C-00599C.svg?logo=c&logoColor=white)](https://en.wikipedia.org/wiki/C_(programming_language))
 [![Standard](https://img.shields.io/badge/Standard-C11-blue)](https://en.wikipedia.org/wiki/C11_(C_standard_revision))
-[![Status](https://img.shields.io/badge/Status-Active-success.svg)](./)
+[![Compiler](https://img.shields.io/badge/Compiler-GCC-009639.svg?logo=gnu&logoColor=white)](https://gcc.gnu.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://en.wikipedia.org/wiki/C_(programming_language))
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-[Why This Repo](#-why-this-repository) • [Program Index](#-program-index) • [Quick Start](#-quick-start) • [How to Run](#️-how-to-run-a-single-program) • [Project](#-project-based-learning) • [Author](#-author)
+[Program Index](#-program-index) • [Why This Repo](#-why-this-repository) • [Quick Start](#-quick-start) • [How to Run One Program](#️-how-to-run-one-program) • [ABC Super Market Project](#-abc-super-market-billing-system) • [Author](#-author)
 
 </div>
 
@@ -18,15 +18,15 @@
 
 ## 📖 About
 
-Welcome to **C Language Practice** 👋
+Welcome to **C-Plus-Plus--Programming-Practical-File** 👋
 
-This repository is a sequential, beginner-friendly collection of C programs written while learning the language from the ground up — the same order a college practical course or a self-taught roadmap would follow.
+Despite the name, this repository is a **C practical file**: a sequential, beginner-friendly collection of C programs written while learning the language from the ground up — the same order a college lab course or a self-taught roadmap would follow.
 
-**Every single file** follows the same simple layout:
+**Every program file** follows the same clean layout:
 
-1. A one-line comment saying what the program does
+1. A one-line comment describing what the program does
 2. The complete, runnable source code
-3. A plain-English `Explanation` block at the bottom describing each step
+3. A plain-English `Explanation` block at the bottom
 
 No frameworks, no build system to learn, no setup headaches. Just `gcc` and a terminal.
 
@@ -38,26 +38,27 @@ No frameworks, no build system to learn, no setup headaches. Just `gcc` and a te
 
 | | |
 |---|---|
-| ✅ **Everything compiles** | All programs are built with `gcc -std=c11 -Wall -Wextra` and compile cleanly. |
+| ✅ **Everything compiles** | All 33 programs compile cleanly with `gcc -std=c11 -Wall -Wextra`. |
 | 📝 **Explained line by line** | Every program ends with an `Explanation` block written for absolute beginners. |
 | 🧭 **Ordered learning path** | Files are numbered `Program 01.c` → `Program 33.c` and grouped by topic, so you always know what to study next. |
 | 🪶 **Zero dependencies** | Only the C standard library. Works on Windows, Linux and macOS. |
+| 🐛 **No broken files** | Each program is self-contained and runnable on its own. |
 | 🤝 **Beginner friendly** | Found a bug or want to add your own program? Contributions are welcome. |
 
 ---
 
 ## 📚 Program Index
 
-### 1. Getting Started — Input & Output
+### 1. Getting Started — String Basics
 
 | # | Program | What you learn | Source |
 |:--|:--------|:---------------|:-------|
-| 1 | String Length with `strlen()` | Using `strlen()` and safe input with `fgets()` | [Program 01.c](Program%2001.c) |
+| 1 | String Length with `strlen()` | Safe input with `fgets()` and string length | [Program 01.c](Program%2001.c) |
 | 2 | Copy a String with `strcpy()` | Copying one string into another | [Program 02.c](Program%2002.c) |
 | 3 | Concatenate Strings with `strcat()` | Joining two strings together | [Program 03.c](Program%2003.c) |
 | 4 | Extract a Substring | Pulling part of a string out by position | [Program 04.c](Program%2004.c) |
 | 5 | Compare Two Strings | Writing your own string comparison | [Program 05.c](Program%2005.c) |
-| 6 | Array of Characters vs String | How strings and char arrays compare | [Program 06.c](Program%2006.c) |
+| 6 | Array of Characters vs String | How char arrays and strings compare | [Program 06.c](Program%2006.c) |
 
 ### 2. Functions & Control Flow
 
@@ -65,7 +66,7 @@ No frameworks, no build system to learn, no setup headaches. Just `gcc` and a te
 |:--|:--------|:---------------|:-------|
 | 7 | Function That Prints a Message | Void functions and function calls | [Program 07.c](Program%2007.c) |
 | 8 | Square of a Number | Functions that return a value | [Program 08.c](Program%2008.c) |
-| 9 | Check Even or Odd | Returning 1 or 0 from a function | [Program 09.c](Program%2009.c) |
+| 9 | Check Even or Odd | Returning `1` or `0` from a function | [Program 09.c](Program%2009.c) |
 | 10 | String Length Function | Counting characters without `strlen()` | [Program 10.c](Program%2010.c) |
 | 11 | Global vs Local Variable | Same name, different scope | [Program 11.c](Program%2011.c) |
 
@@ -132,63 +133,77 @@ git clone https://github.com/panditbhavik15/C-Plus-Plus--Programming-Practical-F
 # 2. Move into the folder
 cd C-Plus-Plus--Programming-Practical-File
 
-# 3. Compile every program at once
-gcc -std=c11 -Wall -Wextra -o practicals *.c
-```
-
-Or compile one at a time:
-
-```bash
+# 3. Compile and run a program
 gcc -std=c11 -Wall -Wextra "Program 01.c" -o program1
 ./program1
 ```
 
-**Windows (Command Prompt or PowerShell)**
+**Windows (Command Prompt)**
 
 ```bat
 gcc -std=c11 -Wall -Wextra "Program 01.c" -o program1.exe
 program1.exe
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+gcc -std:c11 -Wall -Wextra "Program 01.c" -o program1.exe
+.\program1.exe
+```
+
 > 💡 **Keep the quotes.** File names contain spaces (`Program 01.c`), so the shell needs them.
 
 ---
 
-## ⚙️ How to Run a Single Program
+## ⚙️ How to Run One Program
 
 **Linux / macOS**
 
 ```bash
-gcc -Wall -Wextra "Program 01.c" -o program1
-./program1
+gcc -Wall -Wextra "Program 05.c" -o program5
+./program5
 ```
 
 **Windows (MinGW / Git Bash)**
 
 ```bash
-gcc -Wall -Wextra "Program 01.c" -o program1.exe
-./program1.exe
+gcc -Wall -Wextra "Program 05.c" -o program5.exe
+./program5.exe
 ```
 
 **Windows (Command Prompt)**
 
 ```bat
-gcc -Wall -Wextra "Program 01.c" -o program1.exe
-program1.exe
+gcc -Wall -Wextra "Program 05.c" -o program5.exe
+program5.exe
 ```
 
 ---
 
-## 🛒 Project-Based Learning: ABC Super Market Billing System
+## 🧭 Suggested Learning Order
 
-Program 33.c is a **console-based supermarket billing system** written in C.
+- [x] **Programs 1–6** — string basics
+- [x] **Programs 7–11** — functions and control flow
+- [x] **Programs 12–16** — recursion
+- [x] **Programs 17–20** — structures
+- [x] **Programs 21–25** — pointers
+- [x] **Programs 26–29** — file handling
+- [x] **Program 30** — dynamic memory
+- [x] **Programs 31–33** — projects, including the ABC Super Market billing system
+
+---
+
+## 🛒 ABC Super Market Billing System
+
+**Program 33.c** is a console-based supermarket billing system written in C.
 
 ### ✨ Features
 
 - Product listing and management
 - Add new products on the fly
 - Generate customer bills with automatic 5% tax
-- 10% discount for bills above ₹1000
+- 10% discount for bills above Rs. 1000
 - Timestamped receipts saved to `bill.txt`
 - Clean CLI menu system
 
@@ -201,19 +216,49 @@ gcc -std=c11 -Wall -Wextra "Program 33.c" -o supermarket
 
 ---
 
-## 👨‍💻 Author
+## 🧹 Build and Test Locally
 
-**Bhavik Pandit**
-B.Tech in Computer Science (AI & ML)
-Dr. Subhash University, Gujarat
+This repo includes helper scripts so you can check everything quickly.
 
-[![GitHub](https://img.shields.io/badge/GitHub-panditbhavik15-181717.svg?logo=github&logoColor=white)](https://github.com/panditbhavik15)
+```bash
+# Compile every program into ./build
+bash compile-all.sh
+
+# Windows
+compile-all.cmd
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome — a new program, a clearer explanation or a bug fix all help.
+
+1. Fork the repository
+2. Create a branch: `git checkout -b my-change`
+3. Make your change and keep the same file style
+4. Make sure it compiles without warnings:
+   ```bash
+   bash compile-all.sh
+   ```
+5. Open a pull request
+
+Please keep the numbered `Program NN.c` naming and the `Explanation` block at the bottom of each file.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](./LICENSE) file for details.
+This project is licensed under the **MIT License** — free to use, modify and share. See [LICENSE](./LICENSE).
+
+---
+
+## 👨‍💻 Author
+
+**Bhavik Pandit**
+B.Tech in Computer Science (AI & ML) · Dr. Subhash University, Gujarat
+
+[![GitHub](https://img.shields.io/badge/GitHub-panditbhavik15-181717.svg?logo=github&logoColor=white)](https://github.com/panditbhavik15)
 
 ---
 
