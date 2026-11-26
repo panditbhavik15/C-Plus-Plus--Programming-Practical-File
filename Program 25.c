@@ -16,7 +16,7 @@ int main(void)
     printf("Name: %s\n", p->name);
     printf("Roll: %d\n", p->roll);
 
-        return 0;
+    return 0;
 }
 
 /*
