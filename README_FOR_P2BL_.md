@@ -11,7 +11,7 @@ The program allows users to select products, generate bills, calculate tax and d
 - Add new products
 - Generate customer bill
 - Automatic **5% tax calculation**
-- **10% discount** for bills above ₹1000
+- **10% discount** for bills above Rs. 1000
 - Shows **date and time** on the receipt
 - Saves bill automatically to **bill.txt**
 
@@ -44,17 +44,16 @@ The program allows users to select products, generate bills, calculate tax and d
 
 ```
 ================= BILL RECEIPT =================
-Date & Time: Tue Mar 11 12:30:21 2026
+Date & Time: Thu Nov 26 14:00:00 2026
 
 Item                     Qty       Price      Total
 ------------------------------------------------
 Rice (1kg)              2         60.00      120.00
-Milk (1L)               5         25.00      125.00
 ------------------------------------------------
-Subtotal: Rs.245.00
-Tax (5%): Rs.12.25
+Subtotal: Rs.120.00
+Tax (5%): Rs.6.00
 Discount: Rs.0.00
-Grand Total: Rs.257.25
+Grand Total: Rs.126.00
 ================================================
 Bill saved to file successfully!
 ```
@@ -64,7 +63,7 @@ Bill saved to file successfully!
 ## ⚙️ How to Compile and Run
 
 ```bash
-gcc p2bl.c -o supermarket -Wall -Wextra -std=c11
+gcc -std=c11 -Wall -Wextra "Program 33.c" -o supermarket
 ./supermarket
 ```
 

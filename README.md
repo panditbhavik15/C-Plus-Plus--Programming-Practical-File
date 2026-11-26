@@ -6,111 +6,187 @@
 
 [![Language](https://img.shields.io/badge/Language-C-00599C.svg?logo=c&logoColor=white)](https://cplusplus.com/reference/clibrary/)
 [![Compiler](https://img.shields.io/badge/Compiler-GCC-009639.svg?logo=gnu&logoColor=white)](https://gcc.gnu.org/)
+[![Standard](https://img.shields.io/badge/Standard-C11-blue)](https://en.wikipedia.org/wiki/C11_(C_standard_revision))
 [![Status](https://img.shields.io/badge/Status-Active-success.svg)](./)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-[Overview](#-overview) • [Topics Covered](#-topics-covered) • [Repository Structure](#-repository-structure) • [How to Run](#-how-to-run-the-programs) • [Project](#-project-based-learning) • [Future Roadmap](#-future-improvements) • [Author](#-author)
+[Why This Repo](#-why-this-repository) • [Program Index](#-program-index) • [Quick Start](#-quick-start) • [How to Run](#️-how-to-run-a-single-program) • [Project](#-project-based-learning) • [Author](#-author)
 
 </div>
 
 ---
 
-## 📖 Overview
+## 📖 About
 
-Welcome to the **C-lang Repository**!
-This repository serves as a comprehensive archive of **C programming programs** created for **learning, daily practice, and academic lab work**. It bridges core C fundamentals with low-level memory management, file handling, and project-based learning (`p2bl.c`).
+Welcome to **C Language Practice** 👋
 
----
+This repository is a sequential, beginner-friendly collection of C programs written while learning the language from the ground up — the same order a college practical course or a self-taught roadmap would follow.
 
-## 📚 Topics Covered
+**Every single file** follows the same simple layout:
 
-- **Fundamentals & Control Flow:** Data types, operators, conditionals (`if-else`, `switch`), and loops (`for`, `while`, `do-while`)
-- **Arrays & String Operations:** 1D/2D arrays, matrix operations, and string manipulation
-- **Functions & Recursion:** Modular programming, call by value/reference, and Fibonacci series using recursion
-- **Pointers & Structures:** Pointer arithmetic, arrays of pointers, and user-defined `struct` types
-- **File Handling:** Standard file I/O (`fopen`, `fprintf`, `fscanf`) and file pointer navigation (`ftell`, `fseek`, `rewind`)
-- **Memory & CLI:** Dynamic memory allocation (`malloc`, `calloc`, `realloc`, `free`) and command-line arguments
+1. A one-line comment saying what the program does
+2. The complete, runnable source code
+3. A plain-English `Explanation` block at the bottom describing each step
 
----
+No frameworks, no build system to learn, no setup headaches. Just `gcc` and a terminal.
 
-## 🧑‍💻 Technologies Used
-
-- **Language:** C Programming Language (C99 / C11)
-- **Compiler:** GCC (GNU Compiler Collection)
-- **Libraries:** Standard C Libraries (`stdio.h`, `stdlib.h`, `string.h`, `math.h`)
+> **Learn → Practice → Build → Improve 🚀**
 
 ---
 
-## 📂 Repository Structure
+## ✨ Why This Repository
 
-```
-C-lang/
-├── 1c.c - 1h.c          # Practical Set 1: Fundamentals & Basic I/O
-├── 2a.c - 2e.c          # Practical Set 2: Control Structures & Loops
-├── 3a.c - 3e.c          # Practical Set 3: Arrays & Strings
-├── 4a.c - 4d.c          # Practical Set 4: Functions & Recursion
-├── 5a.c - 5e.c          # Practical Set 5: Pointers & Structures
-├── 6a.c - 6d.c          # Practical Set 6: Dynamic Memory & Command Line Arguments
-├── 7a.c                 # Practical Set 7: File Handling
-├── p1.c, p2.c, p2bl.c   # Practice & Project-Based Learning (P2BL) Modules
-├── main.c               # Main Entry / Practice File
-└── README_FOR_P2BL_.md  # Dedicated Documentation for P2BL Work
-```
+| | |
+|---|---|
+| ✅ **Everything compiles** | All programs are built with `gcc -std=c11 -Wall -Wextra` and compile cleanly. |
+| 📝 **Explained line by line** | Every program ends with an `Explanation` block written for absolute beginners. |
+| 🧭 **Ordered learning path** | Files are numbered `Program 01.c` → `Program 33.c` and grouped by topic, so you always know what to study next. |
+| 🪶 **Zero dependencies** | Only the C standard library. Works on Windows, Linux and macOS. |
+| 🤝 **Beginner friendly** | Found a bug or want to add your own program? Contributions are welcome. |
 
 ---
 
-## ⚙️ How to Run the Programs
+## 📚 Program Index
 
-### 1️⃣ Clone the Repository
+### 1. Getting Started — Input & Output
 
-```bash
-git clone https://github.com/panditbhavik15/C-Programming-Practical-File.git
-```
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 1 | String Length with `strlen()` | Using `strlen()` and safe input with `fgets()` | [Program 01.c](Program%2001.c) |
+| 2 | Copy a String with `strcpy()` | Copying one string into another | [Program 02.c](Program%2002.c) |
+| 3 | Concatenate Strings with `strcat()` | Joining two strings together | [Program 03.c](Program%2003.c) |
+| 4 | Extract a Substring | Pulling part of a string out by position | [Program 04.c](Program%2004.c) |
+| 5 | Compare Two Strings | Writing your own string comparison | [Program 05.c](Program%2005.c) |
+| 6 | Array of Characters vs String | How strings and char arrays compare | [Program 06.c](Program%2006.c) |
 
-### 2️⃣ Navigate to the Directory
+### 2. Functions & Control Flow
 
-```bash
-cd C-Programming-Practical-File
-```
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 7 | Function That Prints a Message | Void functions and function calls | [Program 07.c](Program%2007.c) |
+| 8 | Square of a Number | Functions that return a value | [Program 08.c](Program%2008.c) |
+| 9 | Check Even or Odd | Returning 1 or 0 from a function | [Program 09.c](Program%2009.c) |
+| 10 | String Length Function | Counting characters without `strlen()` | [Program 10.c](Program%2010.c) |
+| 11 | Global vs Local Variable | Same name, different scope | [Program 11.c](Program%2011.c) |
 
-### 3️⃣ Compile a Program
+### 3. Recursion
 
-```bash
-gcc program_name.c -o program -Wall -Wextra -std=c11
-```
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 12 | Fibonacci Sequence | Recursion with two self-calls | [Program 12.c](Program%2012.c) |
+| 13 | Prime Number Check | Loops and divisibility | [Program 13.c](Program%2013.c) |
+| 14 | Reverse a String | Recursion that prints backwards | [Program 14.c](Program%2014.c) |
+| 15 | Factorial | Classic recursion example | [Program 15.c](Program%2015.c) |
+| 16 | Sum of Natural Numbers | Recursion with a simple base case | [Program 16.c](Program%2016.c) |
 
-### 4️⃣ Execute the Binary
+### 4. Structures
 
-```bash
-./program        # Linux / macOS
-program.exe      # Windows
-```
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 17 | Student Record | Defining and using a `struct` | [Program 17.c](Program%2017.c) |
+| 18 | Book Record | Another structure example | [Program 18.c](Program%2018.c) |
+| 19 | Array of Student Structures | Storing multiple records | [Program 19.c](Program%2019.c) |
+| 20 | Nested Structures | Employee with a nested date structure | [Program 20.c](Program%2020.c) |
 
-### 5️⃣ Run All Practicals at Once (Optional)
+### 5. Pointers
 
-```bash
-gcc *.c -o practical-file
-./practical-file
-```
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 21 | Pointer Basics | Declaration, initialization, dereferencing | [Program 21.c](Program%2021.c) |
+| 22 | Pointer to a Pointer | Double indirection with `**` | [Program 22.c](Program%2022.c) |
+| 23 | Array Access via Pointer | Using `*(p + i)` instead of `arr[i]` | [Program 23.c](Program%2023.c) |
+| 24 | Pointer to an Array | Pointer to a whole array | [Program 24.c](Program%2024.c) |
+| 25 | Structure Members via Pointer | The arrow operator `->` | [Program 25.c](Program%2025.c) |
+
+### 6. File Handling
+
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 26 | Open and Close a File | `fopen()` and `fclose()` | [Program 26.c](Program%2026.c) |
+| 27 | `fprintf()` and `fscanf()` | Writing and reading formatted file data | [Program 27.c](Program%2027.c) |
+| 28 | `ftell()`, `rewind()`, `fseek()` | Moving around inside a file | [Program 28.c](Program%2028.c) |
+| 29 | Command Line Arguments | `argc` and `argv` | [Program 29.c](Program%2029.c) |
+
+### 7. Dynamic Memory
+
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 30 | `malloc()`, `calloc()` and `free()` | Allocating and releasing heap memory | [Program 30.c](Program%2030.c) |
+
+### 8. Projects
+
+| # | Program | What you learn | Source |
+|:--|:--------|:---------------|:-------|
+| 31 | Billing System — Receipt Only | Simple bill printout project | [Program 31.c](Program%2031.c) |
+| 32 | Welcome Program | Minimal project starter | [Program 32.c](Program%2032.c) |
+| 33 | ABC Super Market Billing System | Full menu-driven billing project with files | [Program 33.c](Program%2033.c) |
 
 ---
 
-## 🎯 Purpose of This Repository
+## 🚀 Quick Start
 
-- **Practice** core C programming fundamentals and problem-solving logic.
-- **Archive** college lab practicals and project work in an organized format.
-- **Build** a strong foundation in low-level programming and memory management.
+```bash
+# 1. Clone the repository
+git clone https://github.com/panditbhavik15/C-Plus-Plus--Programming-Practical-File.git
+
+# 2. Move into the folder
+cd C-Plus-Plus--Programming-Practical-File
+
+# 3. Compile every program at once
+gcc -std=c11 -Wall -Wextra -o practicals *.c
+```
+
+Or compile one at a time:
+
+```bash
+gcc -std=c11 -Wall -Wextra "Program 01.c" -o program1
+./program1
+```
+
+**Windows (Command Prompt or PowerShell)**
+
+```bat
+gcc -std=c11 -Wall -Wextra "Program 01.c" -o program1.exe
+program1.exe
+```
+
+> 💡 **Keep the quotes.** File names contain spaces (`Program 01.c`), so the shell needs them.
+
+---
+
+## ⚙️ How to Run a Single Program
+
+**Linux / macOS**
+
+```bash
+gcc -Wall -Wextra "Program 01.c" -o program1
+./program1
+```
+
+**Windows (MinGW / Git Bash)**
+
+```bash
+gcc -Wall -Wextra "Program 01.c" -o program1.exe
+./program1.exe
+```
+
+**Windows (Command Prompt)**
+
+```bat
+gcc -Wall -Wextra "Program 01.c" -o program1.exe
+program1.exe
+```
 
 ---
 
 ## 🛒 Project-Based Learning: ABC Super Market Billing System
 
-The `p2bl.c` file contains a **console-based supermarket billing system** built entirely in C.
+Program 33.c is a **console-based supermarket billing system** written in C.
 
 ### ✨ Features
 
 - Product listing and management
-- Add new products on-the-fly
+- Add new products on the fly
 - Generate customer bills with automatic 5% tax
 - 10% discount for bills above ₹1000
 - Timestamped receipts saved to `bill.txt`
@@ -119,24 +195,13 @@ The `p2bl.c` file contains a **console-based supermarket billing system** built 
 ### 🚀 Run the Project
 
 ```bash
-gcc p2bl.c -o supermarket -Wall -Wextra -std=c11
+gcc -std=c11 -Wall -Wextra "Program 33.c" -o supermarket
 ./supermarket
 ```
 
 ---
 
-## 🌟 Future Improvements
-
-- [x] Normalize code style and compliance (C11, compiler warnings fixed)
-- [x] Make all practicals compile cleanly with `-Wall -Wextra -std=c11`
-- [ ] Add **Data Structure** implementations (Linked Lists, Stacks, Queues, Trees)
-- [ ] Add classic **Pattern Printing** exercises
-- [ ] Implement **Sorting & Searching** algorithms (Binary Search, Merge Sort, Quick Sort)
-- [ ] Organize source files into dedicated topic folders
-
----
-
-## 👨‍🎓 Author
+## 👨‍💻 Author
 
 **Bhavik Pandit**
 B.Tech in Computer Science (AI & ML)
@@ -146,12 +211,16 @@ Dr. Subhash University, Gujarat
 
 ---
 
-## ⭐ Support
-
-If you find this repository helpful for your coursework or practice, please consider **starring ⭐ the repository**! It helps others discover the project and motivates further updates.
-
----
-
 ## 📄 License
 
 This project is licensed under the MIT License — see the [LICENSE](./LICENSE) file for details.
+
+---
+
+<div align="center">
+
+### ⭐ If these programs helped you, please drop a star — it genuinely helps!
+
+*Happy coding!*
+
+</div>

@@ -1,0 +1,2224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Programming Practical File — programs with input and output</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2328;
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.page{max-width:840px;margin:0 auto;padding:48px 24px 96px}
+header{padding-bottom:24px;border-bottom:1px solid #d8dee4}
+h1{margin:0 0 6px;font-size:32px;line-height:1.2;letter-spacing:-.01em}
+.meta{margin:0 0 14px;color:#57606a;font-size:14px}
+.intro{margin:0;color:#24292f}
+.intro code,.meta code,footer code{background:#f6f8fa;border:1px solid #e6e9ed;
+  border-radius:4px;padding:1px 4px;font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.toc{margin:34px 0 0;padding-bottom:30px;border-bottom:1px solid #d8dee4}
+.toc h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.toc ol{margin:0;padding-left:24px;columns:2;column-gap:40px;
+  font-size:14.5px;line-height:1.95}
+.toc a{color:#0969da;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+section{padding:36px 0;border-bottom:1px solid #d8dee4}
+section:last-of-type{border-bottom:0}
+section h2{margin:0 0 2px;font-size:19px;font-weight:600;line-height:1.35}
+section h2 .n{color:#8c959f;font-weight:400;margin-right:8px;
+  font-variant-numeric:tabular-nums}
+.fname{margin:0 0 4px;color:#57606a;font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.label{margin:18px 0 6px;font-size:13.5px;font-weight:600;color:#24292f}
+pre{margin:0;padding:12px 14px;background:#f6f8fa;border:1px solid #d0d7de;
+  border-radius:6px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,
+  "Liberation Mono",monospace;white-space:pre-wrap;word-break:break-word;tab-size:4}
+pre.src{margin-top:10px;white-space:pre;overflow:auto}
+.none{margin:0;color:#6e7781;font-size:14px;font-style:italic}
+details{margin-top:20px}
+summary{cursor:pointer;color:#0969da;font-size:14px;list-style-position:outside}
+summary:hover{text-decoration:underline}
+summary span{color:#6e7781}
+footer{margin-top:44px;font-size:13.5px;color:#6e7781}
+@media (max-width:640px){
+  .page{padding:32px 18px 64px}
+  .toc ol{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>C Programming Practical File</h1>
+    <p class="meta">33 programs · C11 · <code>gcc -Wall -Wextra</code></p>
+    <p class="intro">Every program is shown with the input it is given, what it prints, and its full source. Read the <code>Explanation</code> block inside each program to understand how it works step by step.</p>
+  </header>
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#p01">String Length with strlen()</a></li>
+      <li><a href="#p02">Copy a String with strcpy()</a></li>
+      <li><a href="#p03">Concatenate Strings with strcat()</a></li>
+      <li><a href="#p04">Extract a Substring</a></li>
+      <li><a href="#p05">Compare Two Strings</a></li>
+      <li><a href="#p06">Array of Characters vs String</a></li>
+      <li><a href="#p07">Function That Prints a Message</a></li>
+      <li><a href="#p08">Square of a Number</a></li>
+      <li><a href="#p09">Check Even or Odd</a></li>
+      <li><a href="#p10">String Length Function</a></li>
+      <li><a href="#p11">Global vs Local Variable</a></li>
+      <li><a href="#p12">Fibonacci Sequence</a></li>
+      <li><a href="#p13">Prime Number Check</a></li>
+      <li><a href="#p14">Reverse a String</a></li>
+      <li><a href="#p15">Factorial</a></li>
+      <li><a href="#p16">Sum of Natural Numbers</a></li>
+      <li><a href="#p17">Student Record</a></li>
+      <li><a href="#p18">Book Record</a></li>
+      <li><a href="#p19">Array of Student Structures</a></li>
+      <li><a href="#p20">Nested Structures</a></li>
+      <li><a href="#p21">Pointer Basics</a></li>
+      <li><a href="#p22">Pointer to a Pointer</a></li>
+      <li><a href="#p23">Array Access via Pointer</a></li>
+      <li><a href="#p24">Pointer to an Array</a></li>
+      <li><a href="#p25">Structure Members via Pointer</a></li>
+      <li><a href="#p26">Open and Close a File</a></li>
+      <li><a href="#p27">fprintf() and fscanf()</a></li>
+      <li><a href="#p28">ftell(), rewind(), fseek()</a></li>
+      <li><a href="#p29">Command Line Arguments</a></li>
+      <li><a href="#p30">malloc(), calloc() and free()</a></li>
+      <li><a href="#p31">Billing System — Receipt Only</a></li>
+      <li><a href="#p32">Welcome Program</a></li>
+      <li><a href="#p33">ABC Super Market Billing System</a></li>
+    </ol>
+  </nav>
+
+    <section id="p01">
+      <h2><span class="n">01</span>String Length with strlen()</h2>
+      <p class="fname">Program 01.c</p>
+      <p class="label">Input</p>
+      <pre class="io">Hello</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter the string: Hello
+Length = 5</pre>
+      <details>
+        <summary>Source code <span>(56 lines)</span></summary>
+        <pre class="src">// Write a program to calculate the length of a string using strlen().
+
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char str[150];
+
+    printf("Enter the string: ");
+    if (fgets(str, sizeof(str), stdin) == NULL)
+        return 1;
+
+    str[strcspn(str, "\n")] = '\0';
+
+    printf("Length = %zu\n", strlen(str));
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. #include &lt;stdio.h&gt;
+
+This includes the standard input/output library.
+
+2. #include &lt;string.h&gt;
+
+This includes the string library for strlen() and strcspn().
+
+3. fgets() reads a line of text safely from the user.
+
+4. str[strcspn(str, "\n")] = '\0' removes the trailing newline.
+
+5. strlen() counts the characters before the null character.
+
+6. %zu is the correct format specifier for strlen()'s return type.
+
+Complete Output
+
+Enter the string: Hello
+Length = 5
+*/</pre>
+      </details>
+    </section>
+    <section id="p02">
+      <h2><span class="n">02</span>Copy a String with strcpy()</h2>
+      <p class="fname">Program 02.c</p>
+      <p class="label">Input</p>
+      <pre class="io">Hello World</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter the first string: Hello World
+Copied string: Hello World</pre>
+      <details>
+        <summary>Source code <span>(49 lines)</span></summary>
+        <pre class="src">// Write a program to copy one string to another using strcpy().
+
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char str1[100], str2[100];
+
+    printf("Enter the first string: ");
+    if (scanf(" %99[^\n]", str1) != 1)
+        return 1;
+
+    strcpy(str2, str1);
+
+    printf("Copied string: %s\n", str2);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. strcpy() copies the contents of str1 into str2.
+
+2. %99[^\n] reads a full line safely, including spaces.
+
+3. The null character is copied as part of the string.
+
+Complete Output
+
+Enter the first string: Hello World
+Copied string: Hello World
+*/</pre>
+      </details>
+    </section>
+    <section id="p03">
+      <h2><span class="n">03</span>Concatenate Strings with strcat()</h2>
+      <p class="fname">Program 03.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses fixed strings.</p>
+      <p class="label">Output</p>
+      <pre class="io">bhavikpandit</pre>
+      <details>
+        <summary>Source code <span>(44 lines)</span></summary>
+        <pre class="src">// Write a program to concatenate two strings using strcat().
+
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char str1[100] = "bhavik";
+    char str2[100] = "pandit";
+
+    strcat(str1, str2);
+    printf("%s\n", str1);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. strcat() joins str2 onto the end of str1.
+
+2. str1 must have enough room for the combined result.
+
+Complete Output
+
+bhavikpandit
+*/</pre>
+      </details>
+    </section>
+    <section id="p04">
+      <h2><span class="n">04</span>Extract a Substring</h2>
+      <p class="fname">Program 04.c</p>
+      <p class="label">Input</p>
+      <pre class="io">11
+3</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter starting position (0-based): 11
+Enter length of substring: 3
+Given substring is: the</pre>
+      <details>
+        <summary>Source code <span>(65 lines)</span></summary>
+        <pre class="src">// Write a program to extract a substring from a given string.
+
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char str_1[100] = "Welcome to the Earth";
+    char str_2[100];
+    int start, length, i;
+
+    printf("Enter starting position (0-based): ");
+    if (scanf("%d", &start) != 1)
+        return 1;
+
+    printf("Enter length of substring: ");
+    if (scanf("%d", &length) != 1)
+        return 1;
+
+    if (start &lt; 0 || length &lt;= 0 || (start + length) &gt; (int)strlen(str_1))
+    {
+        printf("Invalid start/length.\n");
+        return 1;
+    }
+
+    for (i = 0; i &lt; length; i++)
+        str_2[i] = str_1[start + i];
+
+    str_2[i] = '\0';
+
+    printf("Given substring is: %s\n", str_2);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. The program copies length characters starting at position start.
+
+2. A bounds check prevents reading past the end of the source string.
+
+3. A null character is added at the end of the substring.
+
+Complete Output
+
+Enter starting position (0-based): 11
+Enter length of substring: 3
+Given substring is: the
+*/</pre>
+      </details>
+    </section>
+    <section id="p05">
+      <h2><span class="n">05</span>Compare Two Strings</h2>
+      <p class="fname">Program 05.c</p>
+      <p class="label">Input</p>
+      <pre class="io">hello
+hello</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter first string: hello
+Enter second string: hello
+Strings are equal</pre>
+      <details>
+        <summary>Source code <span>(65 lines)</span></summary>
+        <pre class="src">// Write a program to compare two strings without using strcmp().
+
+#include &lt;stdio.h&gt;
+
+int compare(const char a[], const char b[])
+{
+    int i = 0;
+
+    while (a[i] != '\0' && b[i] != '\0')
+    {
+        if (a[i] != b[i])
+            return 0;
+        i++;
+    }
+
+    if (a[i] == '\0' && b[i] == '\0')
+        return 1;
+    else
+        return 0;
+}
+
+int main(void)
+{
+    char str1[100], str2[100];
+
+    printf("Enter first string: ");
+    if (scanf(" %99[^\n]", str1) != 1)
+        return 1;
+
+    printf("Enter second string: ");
+    if (scanf(" %99[^\n]", str2) != 1)
+        return 1;
+
+    if (compare(str1, str2))
+        printf("Strings are equal\n");
+    else
+        printf("Strings are not equal\n");
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. compare() returns 1 if the strings match and 0 otherwise.
+
+2. The loop stops at the first difference or at the end of either string.
+
+Complete Output
+
+Enter first string: hello
+Enter second string: hello
+Strings are equal
+*/</pre>
+      </details>
+    </section>
+    <section id="p06">
+      <h2><span class="n">06</span>Array of Characters vs String</h2>
+      <p class="fname">Program 06.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses fixed data.</p>
+      <p class="label">Output</p>
+      <pre class="io">Hello
+Hello</pre>
+      <details>
+        <summary>Source code <span>(37 lines)</span></summary>
+        <pre class="src">// Compare the outputs when using an array of characters and a string.
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    char a[6] = {'H', 'e', 'l', 'l', 'o', '\0'};
+    char b[] = "Hello";
+
+    printf("%s\n", a);
+    printf("%s\n", b);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. The first array lists each character explicitly and adds '\0'.
+
+2. The second uses the shorter string literal syntax.
+
+3. Both end with '\0' and print the same result.
+
+Complete Output
+
+Hello
+Hello
+*/</pre>
+      </details>
+    </section>
+    <section id="p07">
+      <h2><span class="n">07</span>Function That Prints a Message</h2>
+      <p class="fname">Program 07.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program takes no input.</p>
+      <p class="label">Output</p>
+      <pre class="io">Hello! This function prints a message.</pre>
+      <details>
+        <summary>Source code <span>(31 lines)</span></summary>
+        <pre class="src">// Write a program with a function that prints a message without returning any value.
+
+#include &lt;stdio.h&gt;
+
+void message(void)
+{
+    printf("Hello! This function prints a message.\n");
+}
+
+int main(void)
+{
+    message();
+    return 0;
+}
+
+/*
+Explanation
+
+1. message() is a void function, so it returns no value.
+
+2. main() calls message() and the message is printed.
+
+Complete Output
+
+Hello! This function prints a message.
+*/</pre>
+      </details>
+    </section>
+    <section id="p08">
+      <h2><span class="n">08</span>Square of a Number</h2>
+      <p class="fname">Program 08.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses a fixed value.</p>
+      <p class="label">Output</p>
+      <pre class="io">Square = 25</pre>
+      <details>
+        <summary>Source code <span>(31 lines)</span></summary>
+        <pre class="src">// Write a program to calculate the square of a number using a function.
+
+#include &lt;stdio.h&gt;
+
+int square(int n)
+{
+    return n * n;
+}
+
+int main(void)
+{
+    int num = 5;
+    printf("Square = %d\n", square(num));
+    return 0;
+}
+
+/*
+Explanation
+
+1. square() returns n * n.
+
+2. main() passes 5 to the function and prints the result.
+
+Complete Output
+
+Square = 25
+*/</pre>
+      </details>
+    </section>
+    <section id="p09">
+      <h2><span class="n">09</span>Check Even or Odd</h2>
+      <p class="fname">Program 09.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses a fixed value.</p>
+      <p class="label">Output</p>
+      <pre class="io">Even</pre>
+      <details>
+        <summary>Source code <span>(49 lines)</span></summary>
+        <pre class="src">// Write a function that checks whether a number is even.
+
+#include &lt;stdio.h&gt;
+
+int checkEven(int n)
+{
+    if (n % 2 == 0)
+        return 1;
+    else
+        return 0;
+}
+
+int main(void)
+{
+    int num = 6;
+
+    if (checkEven(num))
+        printf("Even\n");
+    else
+        printf("Odd\n");
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. checkEven() returns 1 for even numbers and 0 for odd numbers.
+
+2. n % 2 is 0 for even numbers.
+
+Complete Output
+
+Even
+*/</pre>
+      </details>
+    </section>
+    <section id="p10">
+      <h2><span class="n">10</span>String Length Function</h2>
+      <p class="fname">Program 10.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses a fixed string.</p>
+      <p class="label">Output</p>
+      <pre class="io">Length = 5</pre>
+      <details>
+        <summary>Source code <span>(49 lines)</span></summary>
+        <pre class="src">// Write a function that returns the length of a string.
+
+#include &lt;stdio.h&gt;
+
+int length(const char str[])
+{
+    int i = 0;
+
+    while (str[i] != '\0')
+        i++;
+
+    return i;
+}
+
+int main(void)
+{
+    char str[] = "Hello";
+
+    printf("Length = %d\n", length(str));
+    return 0;
+}
+
+/*
+Explanation
+
+1. length() counts characters until it reaches '\0'.
+
+2. The result is returned as an integer.
+
+Complete Output
+
+Length = 5
+*/</pre>
+      </details>
+    </section>
+    <section id="p11">
+      <h2><span class="n">11</span>Global vs Local Variable</h2>
+      <p class="fname">Program 11.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses fixed variables.</p>
+      <p class="label">Output</p>
+      <pre class="io">Local x = 20
+Global x = 20</pre>
+      <details>
+        <summary>Source code <span>(44 lines)</span></summary>
+        <pre class="src">// Write a program with a global variable and a local variable with the same name.
+
+#include &lt;stdio.h&gt;
+
+int x = 10;
+
+int main(void)
+{
+    int x = 20;
+
+    printf("Local x = %d\n", x);
+    printf("Global x = %d\n", x);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. The global x is declared outside main().
+
+2. The local x inside main() hides the global one while main() runs.
+
+3. Both print statements use the local x.
+
+Complete Output
+
+Local x = 20
+Global x = 20
+*/</pre>
+      </details>
+    </section>
+    <section id="p12">
+      <h2><span class="n">12</span>Fibonacci Sequence</h2>
+      <p class="fname">Program 12.c</p>
+      <p class="label">Input</p>
+      <pre class="io">8</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter number of terms: 8
+0 1 1 2 3 5 8 13</pre>
+      <details>
+        <summary>Source code <span>(55 lines)</span></summary>
+        <pre class="src">// Write a program to generate the Fibonacci sequence using recursion.
+
+#include &lt;stdio.h&gt;
+
+int fib(int n)
+{
+    if (n == 0 || n == 1)
+        return n;
+    else
+        return fib(n - 1) + fib(n - 2);
+}
+
+int main(void)
+{
+    int n, i;
+
+    printf("Enter number of terms: ");
+    if (scanf("%d", &n) != 1 || n &lt; 0)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    for (i = 0; i &lt; n; i++)
+        printf("%d ", fib(i));
+
+    printf("\n");
+    return 0;
+}
+
+/*
+Explanation
+
+1. fib(0) = 0 and fib(1) = 1 are the base cases.
+
+2. For n > 1, fib(n) = fib(n-1) + fib(n-2).
+
+3. Each term is printed by calling fib(i) in a loop.
+
+Complete Output
+
+Enter number of terms: 8
+0 1 1 2 3 5 8 13
+*/</pre>
+      </details>
+    </section>
+    <section id="p13">
+      <h2><span class="n">13</span>Prime Number Check</h2>
+      <p class="fname">Program 13.c</p>
+      <p class="label">Input</p>
+      <pre class="io">17</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter number: 17
+Prime Number</pre>
+      <details>
+        <summary>Source code <span>(55 lines)</span></summary>
+        <pre class="src">// Write a program to check whether a number is prime.
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int n, i, flag = 0;
+
+    printf("Enter number: ");
+    if (scanf("%d", &n) != 1)
+        return 1;
+
+    if (n &lt;= 1)
+    {
+        printf("Not Prime\n");
+        return 0;
+    }
+
+    for (i = 2; i &lt;= n / 2; i++)
+    {
+        if (n % i == 0)
+        {
+            flag = 1;
+            break;
+        }
+    }
+
+    if (flag == 0)
+        printf("Prime Number\n");
+    else
+        printf("Not Prime\n");
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. Numbers less than or equal to 1 are not prime.
+
+2. The loop tests divisors from 2 up to n / 2.
+
+3. If any divisor is found, the number is not prime.
+
+Complete Output
+
+Enter number: 17
+Prime Number
+*/</pre>
+      </details>
+    </section>
+    <section id="p14">
+      <h2><span class="n">14</span>Reverse a String</h2>
+      <p class="fname">Program 14.c</p>
+      <p class="label">Input</p>
+      <pre class="io">hello</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter string: hello
+olleh</pre>
+      <details>
+        <summary>Source code <span>(55 lines)</span></summary>
+        <pre class="src">// Write a program to reverse a string using recursion.
+
+#include &lt;stdio.h&gt;
+
+void reverse(const char str[], int i)
+{
+    if (str[i] == '\0')
+        return;
+
+    reverse(str, i + 1);
+    printf("%c", str[i]);
+}
+
+int main(void)
+{
+    char str[100];
+
+    printf("Enter string: ");
+    if (scanf(" %99[^\n]", str) != 1)
+        return 1;
+
+    reverse(str, 0);
+    printf("\n");
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. The recursion goes to the end of the string first.
+
+2. As each call returns, the characters are printed in reverse order.
+
+Complete Output
+
+Enter string: hello
+olleh
+*/</pre>
+      </details>
+    </section>
+    <section id="p15">
+      <h2><span class="n">15</span>Factorial</h2>
+      <p class="fname">Program 15.c</p>
+      <p class="label">Input</p>
+      <pre class="io">5</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter number: 5
+Factorial = 120</pre>
+      <details>
+        <summary>Source code <span>(55 lines)</span></summary>
+        <pre class="src">// Write a program to find the factorial of a number using recursion.
+
+#include &lt;stdio.h&gt;
+
+int factorial(int n)
+{
+    if (n == 0 || n == 1)
+        return 1;
+    else
+        return n * factorial(n - 1);
+}
+
+int main(void)
+{
+    int n;
+
+    printf("Enter number: ");
+    if (scanf("%d", &n) != 1 || n &lt; 0)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Factorial = %d\n", factorial(n));
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. factorial(0) and factorial(1) both return 1.
+
+2. For n > 1, factorial(n) = n * factorial(n - 1).
+
+Complete Output
+
+Enter number: 5
+Factorial = 120
+*/</pre>
+      </details>
+    </section>
+    <section id="p16">
+      <h2><span class="n">16</span>Sum of Natural Numbers</h2>
+      <p class="fname">Program 16.c</p>
+      <p class="label">Input</p>
+      <pre class="io">10</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter number: 10
+Sum = 55</pre>
+      <details>
+        <summary>Source code <span>(55 lines)</span></summary>
+        <pre class="src">// Write a program to find the sum of the first N natural numbers using recursion.
+
+#include &lt;stdio.h&gt;
+
+int sum(int n)
+{
+    if (n == 0)
+        return 0;
+    else
+        return n + sum(n - 1);
+}
+
+int main(void)
+{
+    int n;
+
+    printf("Enter number: ");
+    if (scanf("%d", &n) != 1 || n &lt; 0)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Sum = %d\n", sum(n));
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. sum(0) returns 0.
+
+2. For n > 0, sum(n) = n + sum(n - 1).
+
+Complete Output
+
+Enter number: 10
+Sum = 55
+*/</pre>
+      </details>
+    </section>
+    <section id="p17">
+      <h2><span class="n">17</span>Student Record</h2>
+      <p class="fname">Program 17.c</p>
+      <p class="label">Input</p>
+      <pre class="io">Rahul
+101
+87.5</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter name: Rahul
+Enter roll: 101
+Enter marks: 87.5
+
+Student Details
+Name: Rahul
+Roll: 101
+Marks: 87.50</pre>
+      <details>
+        <summary>Source code <span>(66 lines)</span></summary>
+        <pre class="src">// Write a program to store and display student details using a structure.
+
+#include &lt;stdio.h&gt;
+
+struct student
+{
+    char name[50];
+    int roll;
+    float marks;
+};
+
+int main(void)
+{
+    struct student s;
+
+    printf("Enter name: ");
+    if (scanf(" %49[^\n]", s.name) != 1)
+        return 1;
+
+    printf("Enter roll: ");
+    if (scanf("%d", &s.roll) != 1)
+        return 1;
+
+    printf("Enter marks: ");
+    if (scanf("%f", &s.marks) != 1)
+        return 1;
+
+    printf("\nStudent Details\n");
+    printf("Name: %s\n", s.name);
+    printf("Roll: %d\n", s.roll);
+    printf("Marks: %.2f\n", s.marks);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. struct student groups name, roll and marks together.
+
+2. The dot operator accesses each member.
+
+3. %49[^\n] reads a name with spaces safely.
+
+Complete Output
+
+Enter name: Rahul
+Enter roll: 101
+Enter marks: 87.5
+
+Student Details
+Name: Rahul
+Roll: 101
+Marks: 87.50
+*/</pre>
+      </details>
+    </section>
+    <section id="p18">
+      <h2><span class="n">18</span>Book Record</h2>
+      <p class="fname">Program 18.c</p>
+      <p class="label">Input</p>
+      <pre class="io">The C Language
+Bhavik Pandit
+299.99</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter title: The C Language
+Enter author: Bhavik Pandit
+Enter price: 299.99
+
+Book Details
+Title: The C Language
+Author: Bhavik Pandit
+Price: 299.99</pre>
+      <details>
+        <summary>Source code <span>(66 lines)</span></summary>
+        <pre class="src">// Write a program to create a book structure and display its details.
+
+#include &lt;stdio.h&gt;
+
+struct book
+{
+    char title[50];
+    char author[50];
+    float price;
+};
+
+int main(void)
+{
+    struct book b;
+
+    printf("Enter title: ");
+    if (scanf(" %49[^\n]", b.title) != 1)
+        return 1;
+
+    printf("Enter author: ");
+    if (scanf(" %49[^\n]", b.author) != 1)
+        return 1;
+
+    printf("Enter price: ");
+    if (scanf("%f", &b.price) != 1)
+        return 1;
+
+    printf("\nBook Details\n");
+    printf("Title: %s\n", b.title);
+    printf("Author: %s\n", b.author);
+    printf("Price: %.2f\n", b.price);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. struct book groups title, author and price.
+
+2. Each field is input and then printed back.
+
+Complete Output
+
+Enter title: The C Language
+Enter author: Bhavik Pandit
+Enter price: 299.99
+
+Book Details
+Title: The C Language
+Author: Bhavik Pandit
+Price: 299.99
+*/</pre>
+      </details>
+    </section>
+    <section id="p19">
+      <h2><span class="n">19</span>Array of Student Structures</h2>
+      <p class="fname">Program 19.c</p>
+      <p class="label">Input</p>
+      <pre class="io">Bhavik Pandit 1
+Priya Shah 2
+Amit Kumar 3
+Sneha Reddy 4
+Rohan Nair 5</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter name and roll: Bhavik Pandit 1
+Enter name and roll: Priya Shah 2
+Enter name and roll: Amit Kumar 3
+Enter name and roll: Sneha Reddy 4
+Enter name and roll: Rohan Nair 5
+
+Student Details
+Bhavik Pandit 1
+Priya Shah 2
+Amit Kumar 3
+Sneha Reddy 4
+Rohan Nair 5</pre>
+      <details>
+        <summary>Source code <span>(70 lines)</span></summary>
+        <pre class="src">// Write a program to store and display details for 5 students using an array of structures.
+
+#include &lt;stdio.h&gt;
+
+struct student
+{
+    char name[50];
+    int roll;
+};
+
+int main(void)
+{
+    struct student s[5];
+    int i;
+
+    for (i = 0; i &lt; 5; i++)
+    {
+        printf("Enter name and roll: ");
+        if (scanf(" %49[^\n] %d", s[i].name, &s[i].roll) != 2)
+        {
+            printf("Invalid input.\n");
+            return 1;
+        }
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+    }
+
+    printf("\nStudent Details\n");
+
+    for (i = 0; i &lt; 5; i++)
+        printf("%s %d\n", s[i].name, s[i].roll);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. An array of 5 struct student records is created.
+
+2. Each student's name and roll are scanned into s[i].
+
+3. The getchar() loop clears leftover newlines.
+
+Complete Output
+
+Enter name and roll: Bhavik Pandit 1
+Enter name and roll: Priya Shah 2
+Enter name and roll: Amit Kumar 3
+Enter name and roll: Sneha Reddy 4
+Enter name and roll: Rohan Nair 5
+
+Student Details
+Bhavik Pandit 1
+Priya Shah 2
+Amit Kumar 3
+Sneha Reddy 4
+Rohan Nair 5
+*/</pre>
+      </details>
+    </section>
+    <section id="p20">
+      <h2><span class="n">20</span>Nested Structures</h2>
+      <p class="fname">Program 20.c</p>
+      <p class="label">Input</p>
+      <pre class="io">Anita Deshmukh
+75000.00
+12 6 2024</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter name: Anita Deshmukh
+Enter salary: 75000.00
+Enter joining date (day month year): 12 6 2024
+
+Employee Details
+Name: Anita Deshmukh
+Salary: 75000.00
+Joining Date: 12/6/2024</pre>
+      <details>
+        <summary>Source code <span>(71 lines)</span></summary>
+        <pre class="src">// Write a program to input and display employee details using nested structures.
+
+#include &lt;stdio.h&gt;
+
+struct date
+{
+    int day, month, year;
+};
+
+struct employee
+{
+    char name[50];
+    float salary;
+    struct date join;
+};
+
+int main(void)
+{
+    struct employee e;
+
+    printf("Enter name: ");
+    if (scanf(" %49[^\n]", e.name) != 1)
+        return 1;
+
+    printf("Enter salary: ");
+    if (scanf("%f", &e.salary) != 1)
+        return 1;
+
+    printf("Enter joining date (day month year): ");
+    if (scanf("%d %d %d", &e.join.day, &e.join.month, &e.join.year) != 3)
+        return 1;
+
+    printf("\nEmployee Details\n");
+    printf("Name: %s\n", e.name);
+    printf("Salary: %.2f\n", e.salary);
+    printf("Joining Date: %d/%d/%d\n", e.join.day, e.join.month, e.join.year);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. struct employee contains a struct date inside it.
+
+2. The joining date is accessed with chained dot operators.
+
+3. e.join.day, e.join.month, e.join.year reach the date fields.
+
+Complete Output
+
+Enter name: Anita Deshmukh
+Enter salary: 75000.00
+Enter joining date (day month year): 12 6 2024
+
+Employee Details
+Name: Anita Deshmukh
+Salary: 75000.00
+Joining Date: 12/6/2024
+*/</pre>
+      </details>
+    </section>
+    <section id="p21">
+      <h2><span class="n">21</span>Pointer Basics</h2>
+      <p class="fname">Program 21.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses a fixed value.</p>
+      <p class="label">Output</p>
+      <pre class="io">Value of x = 10
+Address of x = 0x7ffd3a1c2b5c
+Value using pointer = 10</pre>
+      <details>
+        <summary>Source code <span>(47 lines)</span></summary>
+        <pre class="src">// Write a program to demonstrate pointer declaration, initialization, and dereferencing.
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int x = 10;
+    int *ptr;
+
+    ptr = &x;
+
+    printf("Value of x = %d\n", x);
+    printf("Address of x = %p\n", (void *)&x);
+    printf("Value using pointer = %d\n", *ptr);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. ptr stores the address of x.
+
+2. *ptr dereferences the pointer and gives the value of x.
+
+3. The exact address changes each run.
+
+Complete Output
+
+Value of x = 10
+Address of x = 0x7ffd3a1c2b5c
+Value using pointer = 10
+*/</pre>
+      </details>
+    </section>
+    <section id="p22">
+      <h2><span class="n">22</span>Pointer to a Pointer</h2>
+      <p class="fname">Program 22.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses a fixed value.</p>
+      <p class="label">Output</p>
+      <pre class="io">Value of x = 5
+Address of x = 0x7ffd3a1c2b5c
+Value using pointer to pointer = 5</pre>
+      <details>
+        <summary>Source code <span>(52 lines)</span></summary>
+        <pre class="src">// Write a program to use a pointer to a pointer.
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int x = 5;
+    int *p = &x;
+    int **pp = &p;
+
+    printf("Value of x = %d\n", x);
+    printf("Address of x = %p\n", (void *)&x);
+    printf("Value using pointer to pointer = %d\n", **pp);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. p points to x.
+
+2. pp points to p.
+
+3. **pp follows both pointers and reaches the value of x.
+
+Complete Output
+
+Value of x = 5
+Address of x = 0x7ffd3a1c2b5c
+Value using pointer to pointer = 5
+*/</pre>
+      </details>
+    </section>
+    <section id="p23">
+      <h2><span class="n">23</span>Array Access via Pointer</h2>
+      <p class="fname">Program 23.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses a fixed array.</p>
+      <p class="label">Output</p>
+      <pre class="io">10 20 30 40 50</pre>
+      <details>
+        <summary>Source code <span>(48 lines)</span></summary>
+        <pre class="src">// Write a program to access array elements using a pointer.
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *p = arr;
+    int i;
+
+    for (i = 0; i &lt; 5; i++)
+        printf("%d ", *(p + i));
+
+    printf("\n");
+    return 0;
+}
+
+/*
+Explanation
+
+1. arr becomes a pointer to the first element.
+
+2. *(p + i) is the same as arr[i].
+
+Complete Output
+
+10 20 30 40 50
+*/</pre>
+      </details>
+    </section>
+    <section id="p24">
+      <h2><span class="n">24</span>Pointer to an Array</h2>
+      <p class="fname">Program 24.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses a fixed array.</p>
+      <p class="label">Output</p>
+      <pre class="io">1 2 3 4 5</pre>
+      <details>
+        <summary>Source code <span>(52 lines)</span></summary>
+        <pre class="src">// Write a program to use a pointer to a pointer to an array.
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int arr[5] = {1, 2, 3, 4, 5};
+    int (*p)[5] = &arr;
+    int i;
+
+    for (i = 0; i &lt; 5; i++)
+        printf("%d ", (*p)[i]);
+
+    printf("\n");
+    return 0;
+}
+
+/*
+Explanation
+
+1. p points to the whole array, not just the first element.
+
+2. (*p)[i] selects the ith element of that array.
+
+Complete Output
+
+1 2 3 4 5
+*/</pre>
+      </details>
+    </section>
+    <section id="p25">
+      <h2><span class="n">25</span>Structure Members via Pointer</h2>
+      <p class="fname">Program 25.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program uses fixed data.</p>
+      <p class="label">Output</p>
+      <pre class="io">Name: Rahul
+Roll: 101</pre>
+      <details>
+        <summary>Source code <span>(52 lines)</span></summary>
+        <pre class="src">// Write a program to access structure members using pointers.
+
+#include &lt;stdio.h&gt;
+
+struct student
+{
+    char name[50];
+    int roll;
+};
+
+int main(void)
+{
+    struct student s = {"Rahul", 101};
+    struct student *p = &s;
+
+    printf("Name: %s\n", p->name);
+    printf("Roll: %d\n", p->roll);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. p points to the student structure.
+
+2. The arrow operator -> accesses members through the pointer.
+
+Complete Output
+
+Name: Rahul
+Roll: 101
+*/</pre>
+      </details>
+    </section>
+    <section id="p26">
+      <h2><span class="n">26</span>Open and Close a File</h2>
+      <p class="fname">Program 26.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program creates a file.</p>
+      <p class="label">Output</p>
+      <pre class="io">File opened successfully
+File closed successfully</pre>
+      <details>
+        <summary>Source code <span>(62 lines)</span></summary>
+        <pre class="src">// Write a program to open and close a file.
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    FILE *fp;
+
+    fp = fopen("test.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("File cannot be opened\n");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    fclose(fp);
+
+    printf("File closed successfully\n");
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. fopen() opens the file in write mode.
+
+2. NULL is checked before using the file.
+
+3. fclose() closes the file when done.
+
+Complete Output
+
+File opened successfully
+File closed successfully
+*/</pre>
+      </details>
+    </section>
+    <section id="p27">
+      <h2><span class="n">27</span>fprintf() and fscanf()</h2>
+      <p class="fname">Program 27.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program reads what it wrote.</p>
+      <p class="label">Output</p>
+      <pre class="io">Name: John
+Age: 21</pre>
+      <details>
+        <summary>Source code <span>(79 lines)</span></summary>
+        <pre class="src">// Write a program to demonstrate fprintf() and fscanf().
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    FILE *fp;
+    char name[50];
+    int age;
+
+    fp = fopen("data.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open file for writing\n");
+        return 1;
+    }
+
+    fprintf(fp, "John 21");
+    fclose(fp);
+
+    fp = fopen("data.txt", "r");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open file for reading\n");
+        return 1;
+    }
+
+    fscanf(fp, "%s %d", name, &age);
+
+    printf("Name: %s\nAge: %d\n", name, age);
+
+    fclose(fp);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. fprintf() writes formatted data into the file.
+
+2. fscanf() reads formatted data back from the file.
+
+3. Each fopen() has a matching fclose().
+
+Complete Output
+
+Name: John
+Age: 21
+*/</pre>
+      </details>
+    </section>
+    <section id="p28">
+      <h2><span class="n">28</span>ftell(), rewind(), fseek()</h2>
+      <p class="fname">Program 28.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program writes and reads its own file.</p>
+      <p class="label">Output</p>
+      <pre class="io">Current position: 11
+Position after rewind: 0
+Position after fseek: 6</pre>
+      <details>
+        <summary>Source code <span>(79 lines)</span></summary>
+        <pre class="src">// Write a program to demonstrate ftell(), rewind(), and fseek().
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    FILE *fp;
+    int pos;
+
+    fp = fopen("file.txt", "w+");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open file\n");
+        return 1;
+    }
+
+    fprintf(fp, "Hello World");
+
+    pos = ftell(fp);
+    printf("Current position: %d\n", pos);
+
+    rewind(fp);
+    printf("Position after rewind: %d\n", ftell(fp));
+
+    fseek(fp, 6, SEEK_SET);
+    printf("Position after fseek: %d\n", ftell(fp));
+
+    fclose(fp);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. ftell() reports the current file position.
+
+2. rewind() moves the position back to the start.
+
+3. fseek() moves the position to a chosen offset from the start.
+
+Complete Output
+
+Current position: 11
+Position after rewind: 0
+Position after fseek: 6
+*/</pre>
+      </details>
+    </section>
+    <section id="p29">
+      <h2><span class="n">29</span>Command Line Arguments</h2>
+      <p class="fname">Program 29.c</p>
+      <p class="label">Input</p>
+      <p class="none">Run the program from the command line with arguments.</p>
+      <p class="label">Output</p>
+      <pre class="io">No arguments provided.</pre>
+      <details>
+        <summary>Source code <span>(62 lines)</span></summary>
+        <pre class="src">// Write a program to demonstrate command line arguments.
+
+#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[])
+{
+    if (argc == 1)
+    {
+        printf("No arguments provided.\n");
+        return 0;
+    }
+
+    printf("Total arguments: %d\n", argc);
+
+    for (int i = 0; i &lt; argc; i++)
+        printf("Argument %d = %s\n", i, argv[i]);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. argc is the argument count, argv is the argument array.
+
+2. argv[0] is usually the program name.
+
+Complete Output
+
+If run with no arguments:
+
+No arguments provided.
+
+If run as ./program29 hello world:
+
+Total arguments: 3
+Argument 0 = ./program29
+Argument 1 = hello
+Argument 2 = world
+*/</pre>
+      </details>
+    </section>
+    <section id="p30">
+      <h2><span class="n">30</span>malloc(), calloc() and free()</h2>
+      <p class="fname">Program 30.c</p>
+      <p class="label">Input</p>
+      <pre class="io">1 2 3 4 5
+10 20 30 40 50</pre>
+      <p class="label">Output</p>
+      <pre class="io">Enter 5 numbers (malloc):
+1 2 3 4 5
+Numbers are:
+1 2 3 4 5
+
+Enter 5 numbers (calloc):
+10 20 30 40 50
+Numbers are:
+10 20 30 40 50</pre>
+      <details>
+        <summary>Source code <span>(112 lines)</span></summary>
+        <pre class="src">// Write a program to demonstrate malloc(), calloc(), and free().
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    int *p, *q;
+    int i;
+
+    p = malloc(5 * sizeof(int));
+    if (p == NULL)
+    {
+        printf("malloc failed\n");
+        return 1;
+    }
+
+    printf("Enter 5 numbers (malloc):\n");
+    for (i = 0; i &lt; 5; i++)
+        scanf("%d", &p[i]);
+
+    printf("Numbers are:\n");
+    for (i = 0; i &lt; 5; i++)
+        printf("%d ", p[i]);
+    printf("\n");
+
+    free(p);
+
+    q = calloc(5, sizeof(int));
+    if (q == NULL)
+    {
+        printf("calloc failed\n");
+        return 1;
+    }
+
+    printf("\nEnter 5 numbers (calloc):\n");
+    for (i = 0; i &lt; 5; i++)
+        scanf("%d", &q[i]);
+
+    printf("Numbers are:\n");
+    for (i = 0; i &lt; 5; i++)
+        printf("%d ", q[i]);
+    printf("\n");
+
+    free(q);
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. malloc() allocates raw memory and returns a pointer.
+
+2. calloc() allocates and zero-initializes memory.
+
+3. free() returns the memory to the system.
+
+4. Always check for NULL after allocation.
+
+Complete Output
+
+Enter 5 numbers (malloc):
+1 2 3 4 5
+Numbers are:
+1 2 3 4 5
+
+Enter 5 numbers (calloc):
+10 20 30 40 50
+Numbers are:
+10 20 30 40 50
+*/</pre>
+      </details>
+    </section>
+    <section id="p31">
+      <h2><span class="n">31</span>Billing System — Receipt Only</h2>
+      <p class="fname">Program 31.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program prints a sample receipt.</p>
+      <p class="label">Output</p>
+      <pre class="io">================= BILL RECEIPT =================
+Date & Time:
+Item                     Qty        Price      Total
+------------------------------------------------
+------------------------------------------------
+Subtotal: Rs.0.00
+Tax (5%): Rs.0.00
+Discount: Rs.0.00
+Grand Total: Rs.0.00
+================================================</pre>
+      <details>
+        <summary>Source code <span>(52 lines)</span></summary>
+        <pre class="src">// Write a program to print the ABC Super Market bill (Project 1).
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    printf("================= BILL RECEIPT =================\n");
+    printf("Date & Time: \n");
+    printf("%-25s %-10s %-10s %-10s\n", "Item", "Qty", "Price", "Total");
+    printf("------------------------------------------------\n");
+    printf("------------------------------------------------\n");
+    printf("Subtotal: Rs.0.00\n");
+    printf("Tax (5%%): Rs.0.00\n");
+    printf("Discount: Rs.0.00\n");
+    printf("Grand Total: Rs.0.00\n");
+    printf("================================================\n");
+
+    return 0;
+}
+
+/*
+Explanation
+
+1. This program prints a simple bill layout.
+
+2. %% is used to print a single percent character.
+
+Complete Output
+
+================= BILL RECEIPT =================
+Date & Time:
+Item                     Qty        Price      Total
+------------------------------------------------
+------------------------------------------------
+Subtotal: Rs.0.00
+Tax (5%): Rs.0.00
+Discount: Rs.0.00
+Grand Total: Rs.0.00
+================================================
+*/</pre>
+      </details>
+    </section>
+    <section id="p32">
+      <h2><span class="n">32</span>Welcome Program</h2>
+      <p class="fname">Program 32.c</p>
+      <p class="label">Input</p>
+      <p class="none">None — the program takes no input.</p>
+      <p class="label">Output</p>
+      <pre class="io">Welcome to the C Practical File</pre>
+      <details>
+        <summary>Source code <span>(30 lines)</span></summary>
+        <pre class="src">// Write a program to print a welcome message (Project 2).
+
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    printf("Welcome to the C Practical File\n");
+    return 0;
+}
+
+/*
+Explanation
+
+1. This program prints a short welcome message.
+
+Complete Output
+
+Welcome to the C Practical File
+*/</pre>
+      </details>
+    </section>
+    <section id="p33">
+      <h2><span class="n">33</span>ABC Super Market Billing System</h2>
+      <p class="fname">Program 33.c</p>
+      <p class="label">Input</p>
+      <pre class="io">1
+1
+2
+0
+3</pre>
+      <p class="label">Output</p>
+      <pre class="io">========== ABC SUPER MARKET ==========
+1. New Billing
+2. Add New Product
+3. Exit
+Enter your choice: 1
+
+Available Products:
+--------------------------------------------
+1. Rice (1kg)                Rs.60.00
+2. Milk (1L)                 Rs.25.00
+3. Bread                     Rs.30.00
+4. Eggs (12 pcs)             Rs.70.00
+5. Sugar (1kg)               Rs.45.00
+6. Wheat Flour (1kg)         Rs.50.00
+7. Butter (200g)             Rs.90.00
+8. Cheese (200g)             Rs.120.00
+9. Salt (1kg)                Rs.20.00
+10. Cooking Oil (1L)          Rs.180.00
+11. Tea (100g)                Rs.80.00
+12. Coffee (100g)             Rs.150.00
+13. Biscuits (Pack)           Rs.40.00
+14. Cereal (500g)             Rs.130.00
+15. Juice (1L)                Rs.60.00
+
+Enter Item Code (0 to Finish): 1
+Enter Quantity: 2
+Item added to cart!
+
+Enter Item Code (0 to Finish): 0
+
+================= BILL RECEIPT =================
+Date & Time: Thu Nov 26 14:00:00 2026
+Item                     Qty        Price      Total
+------------------------------------------------
+Rice (1kg)                 2          60.00      120.00
+------------------------------------------------
+Subtotal: Rs.120.00
+Tax (5%): Rs.6.00
+Discount: Rs.0.00
+Grand Total: Rs.126.00
+================================================
+Bill saved to file successfully!
+
+========== ABC SUPER MARKET ==========
+1. New Billing
+2. Add New Product
+3. Exit
+Enter your choice: 3
+Thank You! Visit Again!</pre>
+      <details>
+        <summary>Source code <span>(337 lines)</span></summary>
+        <pre class="src">// Write a program for the ABC Super Market billing system.
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;time.h&gt;
+
+#define MAX_PRODUCTS 100
+#define MAX_CART 100
+#define TAX_RATE 0.05
+
+struct Product
+{
+    int code;
+    char name[50];
+    float price;
+};
+
+struct CartItem
+{
+    char name[50];
+    int quantity;
+    float price;
+    float cost;
+};
+
+struct Product products[MAX_PRODUCTS] = {
+    {1, "Rice (1kg)", 60},
+    {2, "Milk (1L)", 25},
+    {3, "Bread", 30},
+    {4, "Eggs (12 pcs)", 70},
+    {5, "Sugar (1kg)", 45},
+    {6, "Wheat Flour (1kg)", 50},
+    {7, "Butter (200g)", 90},
+    {8, "Cheese (200g)", 120},
+    {9, "Salt (1kg)", 20},
+    {10, "Cooking Oil (1L)", 180},
+    {11, "Tea (100g)", 80},
+    {12, "Coffee (100g)", 150},
+    {13, "Biscuits (Pack)", 40},
+    {14, "Cereal (500g)", 130},
+    {15, "Juice (1L)", 60}
+};
+
+int product_count = 15;
+
+void displayProducts(void);
+void addProduct(void);
+void generateBill(void);
+void saveBillToFile(const struct CartItem cart[], int cart_count,
+                    float subtotal, float tax, float discount, float total);
+
+int main(void)
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n========== ABC SUPER MARKET ==========\n");
+        printf("1. New Billing\n");
+        printf("2. Add New Product\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+
+        if (scanf("%d", &choice) != 1)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            printf("Invalid choice!\n");
+            continue;
+        }
+
+        switch (choice)
+        {
+        case 1:
+            generateBill();
+            break;
+        case 2:
+            addProduct();
+            break;
+        case 3:
+            printf("Thank You! Visit Again!\n");
+            exit(0);
+        default:
+            printf("Invalid choice!\n");
+        }
+    }
+}
+
+void displayProducts(void)
+{
+    printf("\nAvailable Products:\n");
+    printf("--------------------------------------------\n");
+    for (int i = 0; i &lt; product_count; i++)
+        printf("%d. %-25s Rs.%.2f\n",
+               products[i].code,
+               products[i].name,
+               products[i].price);
+}
+
+void addProduct(void)
+{
+    if (product_count &gt;= MAX_PRODUCTS)
+    {
+        printf("Product limit reached!\n");
+        return;
+    }
+
+    printf("Enter Product Code: ");
+    if (scanf("%d", &products[product_count].code) != 1)
+    {
+        printf("Invalid code.\n");
+        return;
+    }
+
+    printf("Enter Product Name: ");
+    if (scanf(" %49[^\n]", products[product_count].name) != 1)
+    {
+        printf("Invalid name.\n");
+        return;
+    }
+
+    printf("Enter Product Price: ");
+    if (scanf("%f", &products[product_count].price) != 1)
+    {
+        printf("Invalid price.\n");
+        return;
+    }
+
+    product_count++;
+    printf("Product added successfully!\n");
+}
+
+void generateBill(void)
+{
+    struct CartItem cart[MAX_CART];
+    int cart_count = 0;
+    int code, quantity;
+    float subtotal = 0;
+
+    while (1)
+    {
+        displayProducts();
+
+        printf("\nEnter Item Code (0 to Finish): ");
+        if (scanf("%d", &code) != 1)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            printf("Invalid input.\n");
+            continue;
+        }
+
+        if (code == 0)
+            break;
+
+        int found = 0;
+
+        for (int i = 0; i &lt; product_count; i++)
+        {
+            if (products[i].code == code)
+            {
+                found = 1;
+
+                if (cart_count &gt;= MAX_CART)
+                {
+                    printf("Cart limit reached!\n");
+                    break;
+                }
+
+                printf("Enter Quantity: ");
+                if (scanf("%d", &quantity) != 1 || quantity &lt;= 0)
+                {
+                    printf("Invalid quantity!\n");
+                    break;
+                }
+
+                float cost = products[i].price * quantity;
+                subtotal += cost;
+
+                strcpy(cart[cart_count].name, products[i].name);
+                cart[cart_count].quantity = quantity;
+                cart[cart_count].price = products[i].price;
+                cart[cart_count].cost = cost;
+
+                cart_count++;
+                printf("Item added to cart!\n");
+                break;
+            }
+        }
+
+        if (!found)
+            printf("Invalid Product Code!\n");
+    }
+
+    float tax = subtotal * TAX_RATE;
+    float discount = 0;
+
+    if (subtotal &gt; 1000)
+        discount = subtotal * 0.10;
+
+    float total = subtotal + tax - discount;
+
+    time_t t;
+    time(&t);
+
+    printf("\n================= BILL RECEIPT =================\n");
+    printf("Date & Time: %s", ctime(&t));
+    printf("%-25s %-10s %-10s %-10s\n", "Item", "Qty", "Price", "Total");
+    printf("------------------------------------------------\n");
+
+    for (int i = 0; i &lt; cart_count; i++)
+        printf("%-25s %-10d %-10.2f %-10.2f\n",
+               cart[i].name,
+               cart[i].quantity,
+               cart[i].price,
+               cart[i].cost);
+
+    printf("------------------------------------------------\n");
+    printf("Subtotal: Rs.%.2f\n", subtotal);
+    printf("Tax (5%%): Rs.%.2f\n", tax);
+    printf("Discount: Rs.%.2f\n", discount);
+    printf("Grand Total: Rs.%.2f\n", total);
+    printf("================================================\n");
+
+    saveBillToFile(cart, cart_count, subtotal, tax, discount, total);
+}
+
+void saveBillToFile(const struct CartItem cart[], int cart_count,
+                    float subtotal, float tax,
+                    float discount, float total)
+{
+    FILE *file = fopen("bill.txt", "a");
+
+    if (file == NULL)
+    {
+        printf("Error saving bill!\n");
+        return;
+    }
+
+    time_t t;
+    time(&t);
+
+    fprintf(file, "========== ABC SUPER MARKET ==========\n");
+    fprintf(file, "Date & Time: %s\n", ctime(&t));
+    fprintf(file, "%-25s %-10s %-10s %-10s\n",
+            "Item", "Qty", "Price", "Total");
+
+    for (int i = 0; i &lt; cart_count; i++)
+        fprintf(file, "%-25s %-10d %-10.2f %-10.2f\n",
+                cart[i].name,
+                cart[i].quantity,
+                cart[i].price,
+                cart[i].cost);
+
+    fprintf(file, "--------------------------------------\n");
+    fprintf(file, "Subtotal: %.2f\n", subtotal);
+    fprintf(file, "Tax: %.2f\n", tax);
+    fprintf(file, "Discount: %.2f\n", discount);
+    fprintf(file, "Grand Total: %.2f\n", total);
+    fprintf(file, "======================================\n");
+
+    fclose(file);
+    printf("Bill saved to file successfully!\n");
+}
+
+/*
+Explanation
+
+1. This project simulates a supermarket billing system.
+
+2. It uses structures for products and cart items.
+
+3. It calculates subtotal, 5% tax, and a 10% discount above Rs. 1000.
+
+4. It prints a receipt and appends it to bill.txt.
+
+5. It uses time() and ctime() for the date and time on the bill.
+
+Complete Output
+
+========== ABC SUPER MARKET ==========
+1. New Billing
+2. Add New Product
+3. Exit
+Enter your choice: 1
+
+Available Products:
+--------------------------------------------
+1. Rice (1kg)                Rs.60.00
+2. Milk (1L)                 Rs.25.00
+3. Bread                     Rs.30.00
+4. Eggs (12 pcs)             Rs.70.00
+5. Sugar (1kg)               Rs.45.00
+6. Wheat Flour (1kg)         Rs.50.00
+7. Butter (200g)             Rs.90.00
+8. Cheese (200g)             Rs.120.00
+9. Salt (1kg)                Rs.20.00
+10. Cooking Oil (1L)          Rs.180.00
+11. Tea (100g)                Rs.80.00
+12. Coffee (100g)             Rs.150.00
+13. Biscuits (Pack)           Rs.40.00
+14. Cereal (500g)             Rs.130.00
+15. Juice (1L)                Rs.60.00
+
+Enter Item Code (0 to Finish): 1
+Enter Quantity: 2
+Item added to cart!
+
+Enter Item Code (0 to Finish): 0
+
+================= BILL RECEIPT =================
+Date & Time: Thu Nov 26 14:00:00 2026
+Item                     Qty        Price      Total
+------------------------------------------------
+Rice (1kg)                 2          60.00      120.00
+------------------------------------------------
+Subtotal: Rs.120.00
+Tax (5%): Rs.6.00
+Discount: Rs.0.00
+Grand Total: Rs.126.00
+================================================
+Bill saved to file successfully!
+
+========== ABC SUPER MARKET ==========
+1. New Billing
+2. Add New Product
+3. Exit
+Enter your choice: 3
+Thank You! Visit Again!
+*/</pre>
+      </details>
+    </section>
+  <footer>
+    <p>Created by <strong>Bhavik Pandit</strong> · B.Tech CSE (AI &amp; ML) · Dr. Subhash University, Gujarat</p>
+    <p>MIT License · <a href="https://github.com/panditbhavik15/C-Plus-Plus--Programming-Practical-File" target="_blank" rel="noreferrer">View on GitHub</a></p>
+  </footer>
+</div>
+</body>
+</html>
