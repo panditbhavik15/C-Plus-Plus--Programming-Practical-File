@@ -1,15 +1,21 @@
-// Develop a C program to demonstrate ftell,rewind, fseek.
+// Develop a C Program to demonstrate ftell, rewind, fseek.
 
 #include <stdio.h>
 
-int main()
+int main(void)
 {
     FILE *fp;
     int pos;
 
     fp = fopen("file.txt", "w+");
 
-    fprintf(fp,"Hello World");
+    if (fp == NULL)
+    {
+        printf("Cannot open file\n");
+        return 1;
+    }
+
+    fprintf(fp, "Hello World");
 
     pos = ftell(fp);
     printf("Current position: %d\n", pos);

@@ -1,4 +1,4 @@
-// Write a program to demonstrate accessing structure membersusing pointers.
+// Write a program to demonstrate accessing structure members using pointers.
 
 #include <stdio.h>
 
@@ -8,13 +8,13 @@ struct student
     int roll;
 };
 
-int main()
+int main(void)
 {
-    struct student s = {"Rahul",101};
+    struct student s = {"Rahul", 101};
     struct student *p = &s;
 
     printf("Name: %s\n", p->name);
-    printf("Roll: %d", p->roll);
+    printf("Roll: %d\n", p->roll);
 
     return 0;
 }

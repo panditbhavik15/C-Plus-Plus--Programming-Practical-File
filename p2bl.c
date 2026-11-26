@@ -7,7 +7,7 @@
 #define MAX_CART 100
 #define TAX_RATE 0.05
 
-// ========== STRUCTURES ==========
+/* ========== STRUCTURES ========== */
 struct Product
 {
     int code;
@@ -23,7 +23,7 @@ struct CartItem
     float cost;
 };
 
-// ========== GLOBAL VARIABLES ==========
+/* ========== GLOBAL VARIABLES ========== */
 struct Product products[MAX_PRODUCTS] = {
     {1, "Rice (1kg)", 60},
     {2, "Milk (1L)", 25},
@@ -39,18 +39,20 @@ struct Product products[MAX_PRODUCTS] = {
     {12, "Coffee (100g)", 150},
     {13, "Biscuits (Pack)", 40},
     {14, "Cereal (500g)", 130},
-    {15, "Juice (1L)", 60}};
+    {15, "Juice (1L)", 60}
+};
 
 int product_count = 15;
 
-// ========== FUNCTION DECLARATIONS ==========
-void displayProducts();
-void addProduct();
-void generateBill();
-void saveBillToFile(struct CartItem cart[], int cart_count, float subtotal, float tax, float discount, float total);
+/* ========== FUNCTION DECLARATIONS ========== */
+void displayProducts(void);
+void addProduct(void);
+void generateBill(void);
+void saveBillToFile(const struct CartItem cart[], int cart_count,
+                    float subtotal, float tax, float discount, float total);
 
-// ========== MAIN FUNCTION ==========
-int main()
+/* ========== MAIN FUNCTION ========== */
+int main(void)
 {
     int choice;
 
@@ -61,7 +63,15 @@ int main()
         printf("2. Add New Product\n");
         printf("3. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+
+        if (scanf("%d", &choice) != 1)
+        {
+            /* consume bad input */
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            printf("Invalid choice!\n");
+            continue;
+        }
 
         switch (choice)
         {
@@ -80,22 +90,22 @@ int main()
     }
 }
 
-// ========== DISPLAY PRODUCTS ==========
-void displayProducts()
+/* ========== DISPLAY PRODUCTS ========== */
+void displayProducts(void)
 {
     printf("\nAvailable Products:\n");
     printf("--------------------------------------------\n");
     for (int i = 0; i < product_count; i++)
     {
-        printf("%d. %-25s ₹%.2f\n",
+        printf("%d. %-25s Rs.%.2f\n",
                products[i].code,
                products[i].name,
                products[i].price);
     }
 }
 
-// ========== ADD NEW PRODUCT ==========
-void addProduct()
+/* ========== ADD NEW PRODUCT ========== */
+void addProduct(void)
 {
     if (product_count >= MAX_PRODUCTS)
     {
@@ -104,20 +114,32 @@ void addProduct()
     }
 
     printf("Enter Product Code: ");
-    scanf("%d", &products[product_count].code);
+    if (scanf("%d", &products[product_count].code) != 1)
+    {
+        printf("Invalid code.\n");
+        return;
+    }
 
     printf("Enter Product Name: ");
-    scanf(" %[^\n]", products[product_count].name);
+    if (scanf(" %49[^\n]", products[product_count].name) != 1)
+    {
+        printf("Invalid name.\n");
+        return;
+    }
 
     printf("Enter Product Price: ");
-    scanf("%f", &products[product_count].price);
+    if (scanf("%f", &products[product_count].price) != 1)
+    {
+        printf("Invalid price.\n");
+        return;
+    }
 
     product_count++;
     printf("Product added successfully!\n");
 }
 
-// ========== GENERATE BILL ==========
-void generateBill()
+/* ========== GENERATE BILL ========== */
+void generateBill(void)
 {
     struct CartItem cart[MAX_CART];
     int cart_count = 0;
@@ -129,7 +151,13 @@ void generateBill()
         displayProducts();
 
         printf("\nEnter Item Code (0 to Finish): ");
-        scanf("%d", &code);
+        if (scanf("%d", &code) != 1)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            printf("Invalid input.\n");
+            continue;
+        }
 
         if (code == 0)
             break;
@@ -149,9 +177,7 @@ void generateBill()
                 }
 
                 printf("Enter Quantity: ");
-                scanf("%d", &quantity);
-
-                if (quantity <= 0)
+                if (scanf("%d", &quantity) != 1 || quantity <= 0)
                 {
                     printf("Invalid quantity!\n");
                     break;
@@ -185,11 +211,11 @@ void generateBill()
 
     float total = subtotal + tax - discount;
 
-    // ===== GET CURRENT DATE & TIME =====
+    /* ===== GET CURRENT DATE & TIME ===== */
     time_t t;
     time(&t);
 
-    // ===== PRINT BILL =====
+    /* ===== PRINT BILL ===== */
     printf("\n================= BILL RECEIPT =================\n");
     printf("Date & Time: %s", ctime(&t));
     printf("%-25s %-10s %-10s %-10s\n", "Item", "Qty", "Price", "Total");
@@ -205,22 +231,21 @@ void generateBill()
     }
 
     printf("------------------------------------------------\n");
-    printf("Subtotal: ₹%.2f\n", subtotal);
-    printf("Tax (5%%): ₹%.2f\n", tax);
-    printf("Discount: ₹%.2f\n", discount);
-    printf("Grand Total: ₹%.2f\n", total);
+    printf("Subtotal: Rs.%.2f\n", subtotal);
+    printf("Tax (5%%): Rs.%.2f\n", tax);
+    printf("Discount: Rs.%.2f\n", discount);
+    printf("Grand Total: Rs.%.2f\n", total);
     printf("================================================\n");
 
     saveBillToFile(cart, cart_count, subtotal, tax, discount, total);
 }
 
-// ========== SAVE BILL TO FILE ==========
-void saveBillToFile(struct CartItem cart[], int cart_count,
+/* ========== SAVE BILL TO FILE ========== */
+void saveBillToFile(const struct CartItem cart[], int cart_count,
                     float subtotal, float tax,
                     float discount, float total)
 {
-
-    FILE *file = fopen("bill.txt", "w");
+    FILE *file = fopen("bill.txt", "a");
 
     if (file == NULL)
     {
@@ -233,7 +258,8 @@ void saveBillToFile(struct CartItem cart[], int cart_count,
 
     fprintf(file, "========== ABC SUPER MARKET ==========\n");
     fprintf(file, "Date & Time: %s\n", ctime(&t));
-    fprintf(file, "%-25s %-10s %-10s %-10s\n", "Item", "Qty", "Price", "Total");
+    fprintf(file, "%-25s %-10s %-10s %-10s\n",
+            "Item", "Qty", "Price", "Total");
 
     for (int i = 0; i < cart_count; i++)
     {

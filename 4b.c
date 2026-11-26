@@ -1,4 +1,5 @@
-//  Create a structure Book with members title, author, and price. Write a program to assign values to these members and display them.
+// Create a structure Book with members title, author, and price.
+// Write a program to assign values to these members and display them.
 
 #include <stdio.h>
 
@@ -9,14 +10,14 @@ struct book
     float price;
 };
 
-int main()
+int main(void)
 {
     struct book b;
 
     printf("Enter title: ");
-    scanf("%s", b.title);
+    scanf(" %49[^\n]", b.title);
     printf("Enter author: ");
-    scanf("%s", b.author);
+    scanf(" %49[^\n]", b.author);
     printf("Enter price: ");
     scanf("%f", &b.price);
 

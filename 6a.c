@@ -2,23 +2,23 @@
 
 #include <stdio.h>
 
-int main()
+int main(void)
 {
     FILE *fp;
 
-    fp = fopen("test.txt", "w");   // open file in write mode
+    fp = fopen("test.txt", "w");   /* open file in write mode */
 
-    if(fp == NULL)
+    if (fp == NULL)
     {
-        printf("File cannot be opened");
+        printf("File cannot be opened\n");
         return 1;
     }
 
-    printf("File opened successfully");
+    printf("File opened successfully\n");
 
-    fclose(fp);   // close file
+    fclose(fp);   /* close file */
 
-    printf("\nFile closed successfully");
+    printf("File closed successfully\n");
 
     return 0;
 }

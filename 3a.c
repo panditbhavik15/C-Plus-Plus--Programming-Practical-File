@@ -4,20 +4,26 @@
 
 int fib(int n)
 {
-    if(n == 0 || n == 1)
+    if (n == 0 || n == 1)
         return n;
     else
-        return fib(n-1) + fib(n-2);
+        return fib(n - 1) + fib(n - 2);
 }
 
-int main()
+int main(void)
 {
     int n, i;
-    printf("Enter number of terms: ");
-    scanf("%d",&n);
 
-    for(i=0;i<n;i++)
+    printf("Enter number of terms: ");
+    if (scanf("%d", &n) != 1 || n < 0)
+    {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
         printf("%d ", fib(i));
 
+    printf("\n");
     return 0;
 }

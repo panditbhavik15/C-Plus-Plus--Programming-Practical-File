@@ -1,22 +1,21 @@
 // Write a function that takes a string as an argument and returns its length.
 
-
 #include <stdio.h>
 
-int length(char str[])
+int length(const char str[])
 {
     int i = 0;
 
-    while(str[i] != '\0')
+    while (str[i] != '\0')
         i++;
 
     return i;
 }
 
-int main()
+int main(void)
 {
     char str[] = "Hello";
 
-    printf("Length = %d", length(str));
+    printf("Length = %d\n", length(str));
     return 0;
 }

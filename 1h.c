@@ -2,9 +2,9 @@
 
 #include <stdio.h>
 
-int main()
+int main(void)
 {
-    char a[5] = {'H','e','l','l','o'};
+    char a[6] = {'H', 'e', 'l', 'l', 'o', '\0'};
     char b[] = "Hello";
 
     printf("%s\n", a);

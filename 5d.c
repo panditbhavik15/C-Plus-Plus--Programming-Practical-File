@@ -1,15 +1,16 @@
-//  Write a program to declare a pointer to an array and print the elements using that pointer.
+// Write a program to demonstrate pointer to pointer.
 
 #include <stdio.h>
 
-int main()
+int main(void)
 {
-    int arr[5] = {1,2,3,4,5};
-    int (*p)[5] = &arr;
-    int i;
+    int x = 5;
+    int *p = &x;
+    int **pp = &p;
 
-    for(i=0;i<5;i++)
-        printf("%d ", (*p)[i]);
+    printf("Value of x = %d\n", x);
+    printf("Address of x = %p\n", (void *)&x);
+    printf("Value using pointer to pointer = %d\n", **pp);
 
     return 0;
 }

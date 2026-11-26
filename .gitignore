@@ -1,4 +1,30 @@
-node_modules/
-dist/
-*.tsbuildinfo
-.azure/
+# IDE and editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Build artifacts
+*.o
+*.obj
+*.exe
+*.out
+a.out
+supermarket
+practical-file
+
+# Generated data files
+bill.txt
+test.txt
+data.txt
+file.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled binaries shipped in repo root (already tracked, keep out of future adds)
+main

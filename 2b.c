@@ -7,9 +7,9 @@ int square(int n)
     return n * n;
 }
 
-int main()
+int main(void)
 {
     int num = 5;
-    printf("Square = %d", square(num));
+    printf("Square = %d\n", square(num));
     return 0;
 }

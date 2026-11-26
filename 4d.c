@@ -1,4 +1,7 @@
-//  Define a structure Date with day, month, and year. Create another structure Employee with members name, salary, and a nested Date structure for the joining date. Write a program to input and displaythe employee details.
+// Define a structure Date with day, month, and year.
+// Create another structure Employee with members name, salary, and a nested
+// Date structure for the joining date.
+// Write a program to input and display the employee details.
 
 #include <stdio.h>
 
@@ -14,23 +17,23 @@ struct employee
     struct date join;
 };
 
-int main()
+int main(void)
 {
     struct employee e;
 
     printf("Enter name: ");
-    scanf("%s", e.name);
+    scanf(" %49[^\n]", e.name);
 
     printf("Enter salary: ");
-    scanf("%f",&e.salary);
+    scanf("%f", &e.salary);
 
     printf("Enter joining date (day month year): ");
-    scanf("%d %d %d",&e.join.day,&e.join.month,&e.join.year);
+    scanf("%d %d %d", &e.join.day, &e.join.month, &e.join.year);
 
     printf("\nEmployee Details\n");
-    printf("Name: %s\n",e.name);
-    printf("Salary: %.2f\n",e.salary);
-    printf("Joining Date: %d/%d/%d",e.join.day,e.join.month,e.join.year);
+    printf("Name: %s\n", e.name);
+    printf("Salary: %.2f\n", e.salary);
+    printf("Joining Date: %d/%d/%d\n", e.join.day, e.join.month, e.join.year);
 
     return 0;
 }

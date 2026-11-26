@@ -2,12 +2,12 @@
 
 #include <stdio.h>
 
-void message()
+void message(void)
 {
     printf("Hello! This function prints a message.\n");
 }
 
-int main()
+int main(void)
 {
     message();
     return 0;
